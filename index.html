@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070c10">
+  <meta name="color-scheme" content="dark">
+  <title>Four DGX Sparks. Restoring benchmark reliability. — NIXAN AI</title>
+  <meta name="description" content="NIXAN AI incident review: how a simplified runner completed 87 of 87 relay requests on a four-node DGX Spark cluster after custom guard cancellation and an observer hold.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Four DGX Sparks. Restoring benchmark reliability.">
+  <meta property="og:description" content="Three attempts, the changes to the runner, and the evidence for one successful workflow recovery. NIXAN AI engineering review.">
+  <meta property="og:image" content="https://nixanlamburov.github.io/dgx-spark-benchmark-reliability/assets/brand/nixan-logo.webp">
+  <meta property="og:url" content="https://nixanlamburov.github.io/dgx-spark-benchmark-reliability/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://nixanlamburov.github.io/dgx-spark-benchmark-reliability/">
+  <link rel="icon" type="image/webp" href="assets/brand/nixan-logo.webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#timeline">Skip to the incident timeline</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="https://www.nixan.ai/" aria-label="NIXAN AI — official website"><span class="logo-window"><img src="assets/brand/nixan-logo.webp" width="1448" height="1086" alt="NIXAN AI — Applied Intelligence"></span><span class="brand-caption" aria-hidden="true">Engineering /<br>Incident review</span></a>
+    <nav aria-label="Main navigation"><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#evidence">Evidence</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="shell hero-grid">
+      <div class="hero-main">
+        <p class="eyebrow">NIXAN AI / Engineering notes</p>
+        <h1 id="page-title"><span>Four DGX Sparks.</span><span>Restoring benchmark</span><span>reliability.</span></h1>
+        <p class="hero-copy">A custom guard cancellation. An observer hold. Then a completed run after simplifying the benchmark runner.</p>
+        <p class="hardware-line">4 × GB10 · 128 GB per node · TP4 · 4 bound ranks · 1 slot<br>DeepSeek V4.1 Flash 1214 Uncensored</p>
+        <div class="hero-actions"><a class="button" href="#timeline">Follow the evidence <span aria-hidden="true">↓</span></a><a class="button button-secondary" href="https://github.com/nixanlamburov/dgx-spark-benchmark-reliability/blob/main/docs/incident-report.md">Read the full report <span aria-hidden="true">↗</span></a></div>
+        <p class="hero-date">Incident: 16 December 2026 · Published: 17 December 2026 · Times UTC</p>
+      </div>
+      <aside class="outcome" aria-labelledby="outcome-title">
+        <p class="eyebrow" id="outcome-title">Successful run / 161450</p>
+        <p class="outcome-status"><span aria-hidden="true"></span>Final delivery completed</p>
+        <div class="request-value"><strong>87</strong><span>/ 87</span></div>
+        <p class="request-label">relay requests completed</p>
+        <p class="request-note">Dynamic relay requests within one case, not 87 test cases.</p>
+        <dl class="outcome-details"><div><dt>Runner window</dt><dd>22m 2.53s</dd></div><div><dt>Final delivery</dt><dd>COMPLETE</dd></div><div><dt>Exit code / operational faults</dt><dd>0 / none</dd></div><div><dt>Owned cleanup</dt><dd>Verified</dd></div></dl>
+        <p class="health-note">Hardware health <code>NOT_VERIFIED_BY_RUNNER</code></p>
+      </aside>
+    </div>
+    <div class="shell hero-scope"><p><strong>What this establishes:</strong> one recovered delivery workflow. The result is delivery-only; answer quality was not scored. It does not establish an EC or firmware repair, long-term stability, or a speed improvement.</p></div>
+  </section>
+
+  <section class="section shell" id="timeline" aria-labelledby="timeline-title">
+    <div class="section-heading"><div><p class="eyebrow">The observed sequence</p><h2 id="timeline-title">From early stops<br>to a complete run.</h2></div><p class="section-intro">Three recorded attempts on 16 December 2026. Their outcomes describe runner behavior and delivery state.</p></div>
+    <div class="attempts">
+      <article class="attempt attempt-cancel" aria-labelledby="attempt-one-title">
+        <div class="attempt-top"><span class="attempt-index">01</span><span class="status-pill">Cancelled</span></div>
+        <p class="run-id">RUN 123853</p><h3 id="attempt-one-title">A sensor reading<br>triggered the guard.</h3>
+        <p class="attempt-description">Spark-02 reported an explicit <strong>0 RPM</strong> reading. The custom guard then cancelled the benchmark.</p>
+        <p class="attempt-requests"><strong>6 / 7</strong> relay requests completed</p>
+        <dl class="event-times"><div><dt>Run start</dt><dd><time datetime="2026-12-16T12:41:00Z">12:41:00 UTC</time></dd></div><div><dt>Zero-RPM reading</dt><dd><time datetime="2026-12-16T12:41:40.634858Z">12:41:40.634858 UTC</time></dd></div><div><dt>Guard cancellation</dt><dd><time datetime="2026-12-16T12:41:40.649354Z">12:41:40.649354 UTC</time></dd></div></dl>
+        <div class="attempt-measure"><strong>45.733<span>s</span></strong><p>native client elapsed time</p></div>
+        <p class="attempt-result">No final answer.</p><p class="observation-note">The telemetry does not establish that a physical fan had stopped.</p>
+      </article>
+      <article class="attempt attempt-hold" aria-labelledby="attempt-two-title">
+        <div class="attempt-top"><span class="attempt-index">02</span><span class="status-pill">Observer hold</span></div>
+        <p class="run-id">RUN 153053</p><h3 id="attempt-two-title">The observer became<br>a stopping condition.</h3>
+        <p class="attempt-description">The later attempt ended in <code>HOLD / OBSERVER_STALE</code>.</p>
+        <p class="attempt-requests"><strong>22 / 23</strong> relay requests completed</p>
+        <dl class="event-times"><div><dt>Relay requests sent</dt><dd>23</dd></div><div><dt>Relay requests completed</dt><dd>22</dd></div></dl>
+        <div class="attempt-measure"><strong>308.061<span>s</span></strong><p>runner window · native client: 298.651s</p></div>
+        <p class="attempt-result">The observer requirement remained a blocker.</p><p class="observation-note">This outcome records an observer hold; it is not evidence of a hardware failure.</p>
+      </article>
+      <article class="attempt attempt-complete" aria-labelledby="attempt-three-title">
+        <div class="attempt-top"><span class="attempt-index">03</span><span class="status-pill">Complete</span></div>
+        <p class="run-id">RUN 161450</p><h3 id="attempt-three-title">The simplified runner<br>reached final delivery.</h3>
+        <p class="attempt-description">Detached execution continued until the benchmark completed, with <strong>87 of 87 relay requests</strong> completed.</p>
+        <p class="attempt-requests"><strong>87 / 87</strong> relay requests completed</p>
+        <dl class="event-times"><div><dt>Runner terminal state</dt><dd><code>KALINA_BENCHMARK_FINISHED</code></dd></div><div><dt>Benchmark state</dt><dd><code>BENCHMARK_COMPLETED</code></dd></div><div><dt>Final delivery / exit code</dt><dd>COMPLETE / 0</dd></div></dl>
+        <div class="attempt-measure"><strong>1,322.53<span>s</span></strong><p>runner window · 22m 2.53s<br>native client: 1,309.354s</p></div>
+        <p class="attempt-result">Operational faults: <code>[]</code>. Owned cleanup verified.</p><p class="observation-note">One completed run confirms workflow recovery within the recorded conditions.</p>
+      </article>
+    </div>
+    <p class="timeline-note">The first duration is native client time; the later headline durations are runner windows. These intervals describe different outcomes and do not support a speedup comparison. Request counts refer to relay activity within one case.</p>
+  </section>
+
+  <section class="section shell" id="changes" aria-labelledby="changes-title">
+    <div class="section-heading"><div><p class="eyebrow">The runner changes</p><h2 id="changes-title">Fewer external<br>stopping conditions.</h2></div><p class="section-intro">The fix changed the custom monitoring and execution workflow while retaining the engine and workload controls listed below.</p></div>
+    <div class="change-table-wrap"><table class="change-table"><caption class="sr-only">Changes applied to the benchmark workflow</caption><thead><tr><th scope="col">Component</th><th scope="col">Resulting behavior</th></tr></thead><tbody>
+      <tr><th scope="row">Custom AIRAG hardware collector</th><td><span class="change-label">Disabled</span>The custom collector is no longer an active dependency.</td></tr>
+      <tr><th scope="row">Benchmark hardware-sensor polling</th><td><span class="change-label">Removed</span>Custom hardware-sensor polling was removed from the runner.</td></tr>
+      <tr><th scope="row">Screenshot and chat-lease observer</th><td><span class="change-label">Removed</span>Mandatory observer freshness no longer gates completion.</td></tr>
+      <tr><th scope="row">Execution lifecycle</th><td><span class="change-label">Detached</span>The runner executes independently until completion.</td></tr>
+      <tr><th scope="row">Overall runtime deadline</th><td><span class="change-label">None</span>The overall deadline is <code>null</code>.</td></tr>
+      <tr><th scope="row">Native NVIDIA interface</th><td><span class="change-label">Advisory</span>The native monitoring UI remains available as an advisory view.</td></tr>
+    </tbody></table></div>
+    <div class="retained"><div><p class="eyebrow">Controls retained</p><h3>Execution still has boundaries.</h3></div><ul><li>Engine freshness</li><li>Memory Guard</li><li>Model and rank identity</li><li>Exclusive workload</li><li>STOP and cleanup</li></ul></div>
+  </section>
+
+  <section class="section shell" id="scope" aria-labelledby="scope-title">
+    <div class="scope-card"><div><p class="eyebrow">Interpreting the result</p><h2 id="scope-title">Delivery recovered.<br>Hardware health remains unverified.</h2></div><div class="scope-copy"><p>The final answer exists and its hash matches the delivery record. The delivery receipt, completed relay requests, exit code and verified cleanup establish that the revised workflow reached final delivery.</p><p>The authoritative result scope is <code>delivery_only</code>. Answer quality was <code>NOT_SCORED</code>; task success and requirements met were not assessed.</p><p>The runner reports hardware health as <code>NOT_VERIFIED_BY_RUNNER</code>. The record does not prove a physically stopped fan, an EC or firmware cure, long-term stability, or a speed improvement.</p><p class="evidence-note">Retained status inconsistencies are disclosed in the <a href="https://github.com/nixanlamburov/dgx-spark-benchmark-reliability/blob/main/evidence/README.md">evidence notes</a>. Completion is based on the delivery receipt.</p></div></div>
+  </section>
+
+  <section class="section shell" id="evidence" aria-labelledby="evidence-title">
+    <div class="section-heading"><div><p class="eyebrow">The publication</p><h2 id="evidence-title">Inspect the record.</h2></div><p class="section-intro">The incident narrative and structured summary are available alongside the official NVIDIA hardware reference.</p></div>
+    <div class="evidence-grid">
+      <a class="evidence-link" href="https://github.com/nixanlamburov/dgx-spark-benchmark-reliability/blob/main/docs/incident-report.md"><span class="file-type">REPORT</span><strong>Full incident report</strong><p>The event sequence, changes, observed outcome and limits.</p><span class="link-tail">Read the report <span aria-hidden="true">↗</span></span></a>
+      <a class="evidence-link" href="evidence/summary.json"><span class="file-type">JSON</span><strong>Structured evidence</strong><p>Recorded run states, counts and timing in a machine-readable summary.</p><span class="link-tail">Open the summary <span aria-hidden="true">↗</span></span></a>
+      <a class="evidence-link" href="https://github.com/nixanlamburov/dgx-spark-benchmark-reliability"><span class="file-type">OVERVIEW</span><strong>Repository overview</strong><p>The public incident publication and its supporting material.</p><span class="link-tail">Open the overview <span aria-hidden="true">↗</span></span></a>
+      <a class="evidence-link" href="https://docs.nvidia.com/dgx/dgx-spark/hardware.html#thermal-management"><span class="file-type">NVIDIA</span><strong>Thermal management</strong><p>Official DGX Spark hardware documentation.</p><span class="link-tail">Read NVIDIA documentation <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><a href="https://www.nixan.ai/" class="footer-wordmark">nixan.ai<span class="footer-tagline">Applied intelligence</span></a><div class="footer-links"><a href="https://www.nixan.ai/">NIXAN AI <span aria-hidden="true">↗</span></a><a href="https://github.com/nixanlamburov/dgx-spark-benchmark-reliability">View on GitHub <span aria-hidden="true">↗</span></a><a href="#page-title">Back to top <span aria-hidden="true">↑</span></a></div></div></footer>
+</body>
+</html>

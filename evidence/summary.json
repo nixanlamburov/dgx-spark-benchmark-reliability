@@ -1,0 +1,659 @@
+{
+  "schema": "nixan.public-incident-evidence/1",
+  "title": "Four DGX Sparks: restoring benchmark reliability",
+  "published_date": "2026-12-17",
+  "time_zone": "UTC",
+  "derivation": "Selected source fields and explicitly identified editorial findings. This file is not a raw log.",
+  "publication_scope": "Benchmark delivery and operational completion; no new model-quality score or hardware certification.",
+  "deployment": {
+    "node_count": 4,
+    "platform": "NVIDIA DGX Spark GB10",
+    "memory_per_node_gb": 128,
+    "parallelism": "TP4",
+    "network": "Switched ConnectX-7 200 Gb/s RDMA (recorded inventory)",
+    "model": "DeepSeek V4.1 Flash 1214 Uncensored",
+    "bound_model_id": "deepseek-v4.1-flash-1214-uncensored-nixan-pilot",
+    "bound_ranks": 4,
+    "active_workload_slots": 1,
+    "workload": "Bulgarian Law Case Benchmark",
+    "source_ids": [
+      "C07",
+      "R08"
+    ]
+  },
+  "earlier_sensor_cancelled_attempt": {
+    "run_id": "20261216T123853Z-4d41c6befeaf",
+    "started_utc": "2026-12-16T12:41:00Z",
+    "sensor_error_utc": "2026-12-16T12:41:40.634858Z",
+    "cancellation_utc": "2026-12-16T12:41:40.649354Z",
+    "logged_timestamp_gap_ms": 14.496,
+    "native_client_elapsed_s": 45.733,
+    "requests_sent": 7,
+    "requests_completed": 6,
+    "native_lifecycle_status": "USER_INTERRUPTED",
+    "sensor": "Spark-02 fan tachometer",
+    "observed_rpm": 0,
+    "physical_fan_stop_established": false,
+    "subsequent_sample_utc": "2026-12-16T12:41:46.507500Z",
+    "subsequent_fans_rpm": [
+      2081,
+      2117
+    ],
+    "highest_accepted_sample_gpu_temperature_c": 63,
+    "sample_count": 17,
+    "source_ids": [
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11"
+    ]
+  },
+  "collector_change": {
+    "disable_receipt_utc": "2026-12-16T14:45:11.016860Z",
+    "initial_loaded_after": true,
+    "followup_receipt_utc": "2026-12-16T14:46:00.526554Z",
+    "followup_collector_loaded": false,
+    "old_collector_and_transport_processes_found": false,
+    "source_ids": [
+      "C14",
+      "C15"
+    ]
+  },
+  "recorded_attempts": [
+    {
+      "id": "observer_interrupted",
+      "run_id": "20261216T153053Z-53a9ee3c2a50",
+      "operator_status": {
+        "stage": "HOLD",
+        "end_reason": "OBSERVER_STALE",
+        "client_submitted_utc": "2026-12-16T15:31:44.574+00:00",
+        "ended_utc": "2026-12-16T15:37:00.573+00:00",
+        "window_elapsed_s": 308.061,
+        "sent": 23,
+        "complete": 22,
+        "faults": [
+          "OBSERVER_STALE"
+        ],
+        "operational_faults": [
+          "OBSERVER_STALE"
+        ],
+        "cleanup": {
+          "client_exit_confirmed": true,
+          "engine_idle_confirmed": true,
+          "harness_owned_cleanup_verified": true,
+          "relay_closed": true,
+          "tunnel_closed": true
+        },
+        "cleanup_confirmed": true,
+        "kalina_lifecycle_status": "USER_INTERRUPTED",
+        "kalina_lifecycle_completed": false,
+        "kalina_benchmark_completed": false,
+        "memory_guard": "ACTIVE_VERIFIED",
+        "memory_guard_watches_ok": 19,
+        "memory_guard_watch_failed": false,
+        "custom_hardware_sensor_checks": "NOT_OBSERVED",
+        "fan": "NOT_OBSERVED",
+        "rtc": "NOT_OBSERVED",
+        "acpi": "NOT_OBSERVED",
+        "positive_fan_rpm": "NOT_CLAIMED",
+        "hard_max_seconds": 21630,
+        "requested_seconds": 21600
+      },
+      "native_harness_lifecycle": {
+        "purpose": "REAL_NATIVE",
+        "run_id": "20261216T153053Z-53a9ee3c2a50",
+        "status": "USER_INTERRUPTED",
+        "completed": false,
+        "delivery_complete": false,
+        "started_at": "2026-12-16T15:31:59+00:00",
+        "finished_at": "2026-12-16T15:36:57+00:00",
+        "elapsed_s": 298.651,
+        "exit_code": -15,
+        "wall_limit_s": 21600,
+        "client_error": false,
+        "environment_error": false,
+        "gradability": "NOT_GRADABLE",
+        "timeout": false,
+        "user_stop": true,
+        "transcript_trusted": true
+      },
+      "relay_event_counts": {
+        "begin": 23,
+        "complete": 22,
+        "failed": 1
+      },
+      "source_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ]
+    },
+    {
+      "id": "simplified_completed",
+      "run_id": "20261216T161450Z-02020b3a0014",
+      "operator_status": {
+        "stage": "KALINA_BENCHMARK_FINISHED",
+        "end_reason": "BENCHMARK_COMPLETED",
+        "client_submitted_utc": "2026-12-16T16:15:23.192+00:00",
+        "ended_utc": "2026-12-16T16:37:28.276+00:00",
+        "window_elapsed_s": 1322.53,
+        "sent": 87,
+        "complete": 87,
+        "faults": [],
+        "operational_faults": [],
+        "cleanup": {
+          "client_exit_confirmed": true,
+          "engine_idle_confirmed": true,
+          "harness_owned_cleanup_verified": true,
+          "relay_closed": true,
+          "tunnel_closed": true
+        },
+        "cleanup_confirmed": true,
+        "kalina_lifecycle_status": "COMPLETE",
+        "kalina_lifecycle_completed": true,
+        "kalina_benchmark_completed": true,
+        "memory_guard": "ACTIVE_VERIFIED",
+        "memory_guard_watches_ok": 83,
+        "memory_guard_watch_failed": false,
+        "external_observer_required": false,
+        "native_nvidia_ui_health": "NOT_VERIFIED_BY_RUNNER",
+        "custom_hardware_sensor_checks": "NOT_OBSERVED",
+        "fan": "NOT_OBSERVED",
+        "rtc": "NOT_OBSERVED",
+        "acpi": "NOT_OBSERVED",
+        "positive_fan_rpm": "NOT_CLAIMED",
+        "hard_max_seconds": null,
+        "lifeline_max_lifetime_s": null,
+        "overall_deadline_mono": null,
+        "requested_seconds": null,
+        "until_complete": true,
+        "observation_policy": "observer_not_required"
+      },
+      "native_harness_lifecycle": {
+        "purpose": "REAL_NATIVE",
+        "run_id": "20261216T161450Z-02020b3a0014",
+        "status": "COMPLETE",
+        "completed": true,
+        "delivery_complete": true,
+        "duration_policy": "UNTIL_COMPLETE",
+        "started_at": "2026-12-16T16:15:36+00:00",
+        "finished_at": "2026-12-16T16:37:25+00:00",
+        "elapsed_s": 1309.354,
+        "exit_code": 0,
+        "wall_limit_s": null,
+        "client_error": false,
+        "environment_error": false,
+        "gradability": "GRADABLE",
+        "timeout": false,
+        "user_stop": false,
+        "transcript_trusted": true
+      },
+      "relay_event_counts": {
+        "begin": 87,
+        "complete": 87
+      },
+      "source_ids": [
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "final_result": {
+        "status": "COMPLETE",
+        "task": "kalina",
+        "completed": true,
+        "completion_scope": "delivery_only",
+        "delivery_complete": true,
+        "evidence_scope": "OWNED_DISPATCH",
+        "gradability": "GRADABLE",
+        "operational_cleanup_verified": true,
+        "complete_descendant_tracking": false,
+        "complete_job_containment_verified": false,
+        "quality": {
+          "private_evaluation_required": true,
+          "score": null,
+          "status": "NOT_SCORED"
+        },
+        "raw_exit_code": 0,
+        "raw_lifecycle_status": "PROCESS_EXITED",
+        "reference_tests_passed": null,
+        "requirements_met": null,
+        "task_success": null,
+        "terminal_event": {
+          "client": "codex",
+          "success": true,
+          "type": "turn.completed"
+        },
+        "reasons": [],
+        "artifacts": {
+          "answer": {
+            "bytes": 64902,
+            "exists": true,
+            "nonempty": true,
+            "sha256": "ca61c82deb6acd94a935fb71f8d9e686d2645f30599b43b37dcc12911f6824e6",
+            "valid_utf8": true
+          }
+        }
+      },
+      "final_result_source_id": "R24",
+      "raw_legacy_wrapper_fields": {
+        "active": 0,
+        "lifecycle": "RUNNING",
+        "live": true,
+        "queued": 0,
+        "starts": 87
+      },
+      "native_lifecycle_final_event_field": false,
+      "answer_artifact": {
+        "exists": true,
+        "size_bytes": 64902,
+        "sha256": "ca61c82deb6acd94a935fb71f8d9e686d2645f30599b43b37dcc12911f6824e6",
+        "hash_matches_result": true,
+        "content_published": false,
+        "source_id": "R25"
+      }
+    }
+  ],
+  "request_count_semantics": "Dynamic inference calls made by the native agent while completing one legal-case task; sent/complete are relay counters, not a planned count of benchmark cases or a score denominator.",
+  "fixed_planned_request_count_established": false,
+  "observer_lease": {
+    "max_age_s": 30,
+    "previous_native_wall_limit_s": 21600,
+    "previous_wall_limit_reached": false,
+    "actual_recorded_stop_reason": "OBSERVER_STALE"
+  },
+  "offline_runner_validation": {
+    "started_utc": "2026-12-16T16:08:07.093117+00:00",
+    "ended_utc": "2026-12-16T16:09:04.521872+00:00",
+    "exit_code": 0,
+    "timed_out": false,
+    "tests_run": 32,
+    "gate_passed": true,
+    "candidate_unchanged": true,
+    "source_revision_verified": true,
+    "migration_sha256": "cc9eab3760f79ea3542da380a3b0f36572d8ccccc5f461b47f2669ccbdbe2bd6",
+    "migration_unchanged": true,
+    "hardware_workload_started": false,
+    "external_observer_required": false,
+    "execution_mode": "UNTIL_COMPLETE",
+    "tested_runner_sha256": "d8d953dfd64abe0054e53fa68e6b5f0e58d8594cdbf559f472fbde59901e631b",
+    "matches_executed_binding": true,
+    "matches_current_mac_source": true
+  },
+  "source_findings": [
+    {
+      "id": "E01",
+      "claim": "Original fan gate rejected any nonpositive integer sensor value, including 0 RPM, by raising SENSOR_NONPOSITIVE. It directly enumerated fan and RTC sysfs interfaces and queried GPU/ACPI state.",
+      "evidence_type": "direct code",
+      "sources": [
+        {
+          "source_id": "C01",
+          "original_lines": [
+            17,
+            59
+          ]
+        },
+        {
+          "source_id": "C01",
+          "original_lines": [
+            84,
+            114
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "claim": "Dashboard collector independently read GPU telemetry, seven ACPI zones and two fan tachometers; it fetched nodes concurrently. Parallelism across separate nodes does not by itself prove per-node EC contention.",
+      "evidence_type": "direct code plus audit qualification",
+      "sources": [
+        {
+          "source_id": "C27",
+          "original_lines": [
+            30,
+            50
+          ]
+        },
+        {
+          "source_id": "C27",
+          "original_lines": [
+            254,
+            270
+          ]
+        },
+        {
+          "source_id": "C03",
+          "original_lines": [
+            56,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "claim": "Later 16 Dec incident: Spark-02 fan1_input returned zero at 12:41:40.634858Z; final lifecycle USER_INTERRUPTED, stop_latch, elapsed 45.733s, completed=false. The recorded error matches the fan gate.",
+      "evidence_type": "direct stored error and lifecycle",
+      "sources": [
+        {
+          "source_id": "C10",
+          "original_lines": [
+            1,
+            1
+          ]
+        },
+        {
+          "source_id": "C09",
+          "original_lines": [
+            1,
+            9
+          ]
+        },
+        {
+          "source_id": "C08",
+          "original_lines": [
+            15,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "claim": "Recalculation of the 17 stored telemetry rows found Spark-02 maximum accepted GPU temperature 63C. Its last sample at 12:41:46.507500Z showed 2081/2117 RPM. All four guards were active in all accepted samples, and first/last slowdown counters were unchanged. Before/after engine epoch was identical and both exact request gauges were zero after cleanup.",
+      "evidence_type": "computed from stored telemetry and engine counters",
+      "sources": [
+        {
+          "source_id": "C11",
+          "original_lines": [
+            1,
+            17
+          ]
+        },
+        {
+          "source_id": "C12",
+          "original_lines": [
+            1,
+            12
+          ]
+        },
+        {
+          "source_id": "C13",
+          "original_lines": [
+            1,
+            12
+          ]
+        },
+        {
+          "source_id": "C09",
+          "original_lines": [
+            10,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "claim": "NIXAN dashboard service ai.nixan.spark-monitor was documented stopped, disabled for auto-start and not loaded in two Mac-side checks, the later at 11:30 CET on 16 Dec. Files/configuration were preserved. Exact stop timestamp was not recovered; this is a supplied observation in an offline audit, not a raw launchctl receipt.",
+      "evidence_type": "documented Mac observation; limited verification",
+      "sources": [
+        {
+          "source_id": "C05",
+          "original_lines": [
+            7,
+            14
+          ]
+        },
+        {
+          "source_id": "C06",
+          "original_lines": [
+            3,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "claim": "AIRAG custom telemetry service com.nixan.airag-live-monitor was disabled and unloaded at 14:45:11Z. Both operations returned success. The initial receipt still reported loaded_after=true; the later verification at 14:46:00Z reported collector_loaded=false and no old collector/transport processes. Indexing services were unchanged and the plist was preserved.",
+      "evidence_type": "direct action and followup receipts",
+      "sources": [
+        {
+          "source_id": "C14",
+          "original_lines": [
+            1,
+            31
+          ]
+        },
+        {
+          "source_id": "C15",
+          "original_lines": [
+            1,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "claim": "The NVIDIA-only runner omitted custom fan/RTC/ACPI/GPU-management polling in admission, watch, cleanup and lifeline paths; it explicitly reported hardware channels NOT_OBSERVED and thresholds NOT_CLAIMED. Its 15s operational watch retained rank/guard/memory/boot checks, without direct hardware-sensor reads.",
+      "evidence_type": "implementation documentation and source inspection",
+      "sources": [
+        {
+          "source_id": "C17",
+          "original_lines": [
+            25,
+            44
+          ]
+        },
+        {
+          "source_id": "C18",
+          "original_lines": [
+            1,
+            22
+          ]
+        },
+        {
+          "source_id": "C18",
+          "original_lines": [
+            200,
+            274
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "claim": "The first NVIDIA-only revision required a fresh, distinct screenshot receipt no older than 30s. Expiry produced OBSERVER_STALE and requested stop independently of hardware readings. A diagnostic attempt ended after 25.639s for this reason; the later 280.111s probe ran to planned deadline but did not complete the legal benchmark.",
+      "evidence_type": "code, protocol and recorded result",
+      "sources": [
+        {
+          "source_id": "C17",
+          "original_lines": [
+            115,
+            162
+          ]
+        },
+        {
+          "source_id": "C18",
+          "original_lines": [
+            846,
+            868
+          ]
+        },
+        {
+          "source_id": "C26",
+          "original_lines": [
+            7,
+            11
+          ]
+        },
+        {
+          "source_id": "C26",
+          "original_lines": [
+            80,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "claim": "Final simple runner is additive; prior runners and evidence remain historical. It removes external observer/screenshot/chat leases, uses literal null/None overall runtime deadlines in until-complete mode, and runs in a detached OS session. Status queries are read-only.",
+      "evidence_type": "source and current policy",
+      "sources": [
+        {
+          "source_id": "C20",
+          "original_lines": [
+            3,
+            24
+          ]
+        },
+        {
+          "source_id": "C22",
+          "original_lines": [
+            18,
+            24
+          ]
+        },
+        {
+          "source_id": "C21",
+          "original_lines": [
+            702,
+            717
+          ]
+        },
+        {
+          "source_id": "C21",
+          "original_lines": [
+            733,
+            747
+          ]
+        },
+        {
+          "source_id": "C21",
+          "original_lines": [
+            770,
+            776
+          ]
+        },
+        {
+          "source_id": "C19",
+          "original_lines": [
+            2,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "claim": "The migration changed five harness/toolbox sources, preserved original permissions/backups and original source-hash manifest, and explicitly made runtime telemetry milestones nonbinding. An older observer-recovery proposal remains in a superseded-policy archive.",
+      "evidence_type": "migration manifest and inspected source-file inventory",
+      "sources": [
+        {
+          "source_id": "C23",
+          "original_lines": [
+            15,
+            46
+          ]
+        },
+        {
+          "source_id": "C24",
+          "original_lines": [
+            1,
+            184
+          ]
+        },
+        {
+          "source_id": "C25",
+          "original_lines": [
+            1,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "claim": "Memory Guard remained an independent retained control, not a hardware sensor collector. Stored reader inventory found no sensor tokens in its service, memory script or stop helper on all four nodes. Native NVIDIA Dashboard services were recorded active.",
+      "evidence_type": "stored inventory, not new live verification",
+      "sources": [
+        {
+          "source_id": "C16",
+          "original_lines": [
+            1,
+            170
+          ]
+        },
+        {
+          "source_id": "C20",
+          "original_lines": [
+            29,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "claim": "The Fable audit did not confirm any firmware defect. It classified RTC-write mailbox contention, concurrent reader contention, independent tach/EC glitches and actual brief fan stoppage as distinct hypotheses. It said the 13 Dec cluster-wide latch and AC-removal recovery lacked artifacts in the supplied packet; audit tools were disabled.",
+      "evidence_type": "explicit audit limits",
+      "sources": [
+        {
+          "source_id": "C03",
+          "original_lines": [
+            39,
+            62
+          ]
+        },
+        {
+          "source_id": "C03",
+          "original_lines": [
+            128,
+            146
+          ]
+        },
+        {
+          "source_id": "C04",
+          "original_lines": [
+            2,
+            14
+          ]
+        }
+      ]
+    }
+  ],
+  "status_reporting_notes": {
+    "raw_wrapper_lifecycle": "RUNNING",
+    "raw_wrapper_live": true,
+    "native_lifecycle_final_event": false,
+    "authoritative_native_lifecycle_status": "COMPLETE",
+    "authoritative_native_exit_code": 0,
+    "authoritative_result_terminal_event": {
+      "client": "codex",
+      "success": true,
+      "type": "turn.completed"
+    },
+    "authoritative_result_delivery_complete": true,
+    "interpretation": "The wrapper retains a generic lifecycle=RUNNING field despite terminal stage/ended_utc and native COMPLETE. The live=true field is live execution mode (kalina_simple_runner.py line839), not by itself continuing activity. The native lifecycle also has final_event=false, while result.json independently records terminal_event turn.completed/success=true. Completion is supported by final native status, exit0, delivery_complete, verified answer artifact hash and terminal result receipt. These differing fields are preserved so readers can see the exact scope of the evidence."
+  },
+  "limits": [
+    "Recorded sequential attempts, not a controlled performance comparison.",
+    "Runner-window and native-client elapsed times use different interval boundaries.",
+    "Completion is delivery_only; task_success and requirements_met are null in the result.",
+    "Quality was NOT_SCORED in the completion receipt; later answer reviews are separate.",
+    "Operational cleanup evidence covers the owned dispatch and listed resources; full descendant tracking and complete job containment were not verified.",
+    "An empty operational-fault list is a runner-level statement, not proof that every internal agent tool call was error-free.",
+    "Hardware channels were NOT_OBSERVED; absence of zero RPM and repaired EC firmware are not established.",
+    "The earlier 13 December four-node episode and AC-removal recovery were unverified operator history in the audit packet.",
+    "No throughput gain, long-term stability or production qualification is claimed."
+  ]
+}

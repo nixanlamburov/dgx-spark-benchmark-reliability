@@ -1,0 +1,425 @@
+{
+  "schema": "nixan.public-incident-provenance/1",
+  "published_date": "2026-12-17",
+  "source_hash_algorithm": "SHA-256",
+  "method": "Source bytes hashed on the authorized Mac Studio during read-only inspection. Public filenames below are basenames only. Full internal paths and original contents are retained privately.",
+  "verification_limit": "Hashes identify retained originals; they do not let an external reader independently validate unpublished content. Public summary is an editorial extraction, not a byte-for-byte raw log.",
+  "sources": [
+    {
+      "id": "C01",
+      "role": "fan_gate",
+      "original_basename": "sensor_gate.py",
+      "original_sha256": "2986e9399e26596af6a173597ba215a343ea158a6844c8f5b15b59ffd1873e29",
+      "original_size_bytes": 7020,
+      "public_original": false
+    },
+    {
+      "id": "C02",
+      "role": "old_remote_telemetry",
+      "original_basename": "remote-telemetry.py",
+      "original_sha256": "ecaf51dbfdb6f6ad740fb8462f79952af7597380c1051581df7f32b345232906",
+      "original_size_bytes": 5703,
+      "public_original": false
+    },
+    {
+      "id": "C03",
+      "role": "ec_audit",
+      "original_basename": "FABLE52-AUDIT-RESULT.md",
+      "original_sha256": "bd44e0d2ad048089203367b48277894a5d4d23e749d887af358d5b503473b4ef",
+      "original_size_bytes": 47873,
+      "public_original": false
+    },
+    {
+      "id": "C04",
+      "role": "ec_audit_receipt",
+      "original_basename": "AUDIT-RECEIPT.json",
+      "original_sha256": "fa9c6a3b99b30d4cfef31c95b63deb1e2d323b49d5966179214aa480ffd6ba91",
+      "original_size_bytes": 1027,
+      "public_original": false
+    },
+    {
+      "id": "C05",
+      "role": "monitor_stopped_report",
+      "original_basename": "TASK.md",
+      "original_sha256": "d7ee679fc6820166a867bcd316fd1e0464f9b98571560779f920156b7d89d700",
+      "original_size_bytes": 4695,
+      "public_original": false
+    },
+    {
+      "id": "C06",
+      "role": "monitor_stop_audit",
+      "original_basename": "AUDIT-REPORT.md",
+      "original_sha256": "98c9a92b548dd58368f9b466b3d18e9a5f0b65bca00d598da8547c43b3695c69",
+      "original_size_bytes": 12677,
+      "public_original": false
+    },
+    {
+      "id": "C07",
+      "role": "support_summary",
+      "original_basename": "SUPPORT-DRAFT.md",
+      "original_sha256": "a6f047805a40e4f879165cf4414dd84a71061da2c54e2ff76f6f047b75bc85bc",
+      "original_size_bytes": 4547,
+      "public_original": false
+    },
+    {
+      "id": "C08",
+      "role": "incident_status",
+      "original_basename": "STATUS.json",
+      "original_sha256": "23bbcc6f2816290259082c1e61175705f05d37a10338e3685423bd2d21e38b23",
+      "original_size_bytes": 1061,
+      "public_original": false
+    },
+    {
+      "id": "C09",
+      "role": "incident_lifecycle",
+      "original_basename": "lifecycle-summary.json",
+      "original_sha256": "1024acf4099f5366df5d95fef135bbe82fb07ad1a231c2ae1b40fe84ae8e73b5",
+      "original_size_bytes": 1267,
+      "public_original": false
+    },
+    {
+      "id": "C10",
+      "role": "incident_error",
+      "original_basename": "sensor-errors.jsonl",
+      "original_sha256": "d43540228d058c6eb7c9375722af9ada548b140ac6ef95064232f0a64aa3457c",
+      "original_size_bytes": 463,
+      "public_original": false
+    },
+    {
+      "id": "C11",
+      "role": "incident_telemetry",
+      "original_basename": "telemetry.jsonl",
+      "original_sha256": "268c8e86e2e2b2959b5951c231d8831e5a1e3767b2de939f55d4576faef87f29",
+      "original_size_bytes": 122727,
+      "public_original": false
+    },
+    {
+      "id": "C12",
+      "role": "incident_before",
+      "original_basename": "before.json",
+      "original_sha256": "d3a287818f67626593ad8e88b56fb51942a428368c860440737707a5fdf2e938",
+      "original_size_bytes": 360,
+      "public_original": false
+    },
+    {
+      "id": "C13",
+      "role": "incident_after",
+      "original_basename": "after.json",
+      "original_sha256": "9e5333786ab7c0bb8b50e907c0670a166ce21a4a63e29e91b78aa7fd70085b34",
+      "original_size_bytes": 360,
+      "public_original": false
+    },
+    {
+      "id": "C14",
+      "role": "airag_disable",
+      "original_basename": "AIRAG-CUSTOM-TELEMETRY-DISABLED-20261216.json",
+      "original_sha256": "ad1e6d96e72f47393e1e53798c4dc0856fdef824674be4a3f987a9b728e39b9f",
+      "original_size_bytes": 1149,
+      "public_original": false
+    },
+    {
+      "id": "C15",
+      "role": "airag_stop_verified",
+      "original_basename": "AIRAG-CUSTOM-TELEMETRY-STOP-VERIFIED-20261216.json",
+      "original_sha256": "5fd9b0edbd56b213a688f419f36f171c27b1066eb8df028567162bd295334edc",
+      "original_size_bytes": 150,
+      "public_original": false
+    },
+    {
+      "id": "C16",
+      "role": "reader_inventory",
+      "original_basename": "PREFLIGHT-READER-INVENTORY.json",
+      "original_sha256": "158998ae21225648b365296289ce81cca635c76d660fd65d30115eaaac42be1b",
+      "original_size_bytes": 8370,
+      "public_original": false
+    },
+    {
+      "id": "C17",
+      "role": "nvidia_only_readme",
+      "original_basename": "README.md",
+      "original_sha256": "b941f0551278b6ed6fa1ca8c1ccf72eb492d2b96c3f87912c6bbd8e000b5338e",
+      "original_size_bytes": 19900,
+      "public_original": false
+    },
+    {
+      "id": "C18",
+      "role": "nvidia_only_runner",
+      "original_basename": "nvidia_only_runner.py",
+      "original_sha256": "aaae2e0af604bd52fa54d04b554f88bddc7f54512cd6bad75944235b4b6f5e10",
+      "original_size_bytes": 73997,
+      "public_original": false
+    },
+    {
+      "id": "C19",
+      "role": "current_rules",
+      "original_basename": "CURRENT-TEST-RULES.md",
+      "original_sha256": "55336d35aae440675d94d6aefb214a9f196a5b262b0561a66dbdb905486a2f93",
+      "original_size_bytes": 2608,
+      "public_original": false
+    },
+    {
+      "id": "C20",
+      "role": "simple_readme",
+      "original_basename": "KALINA-SIMPLE-README.md",
+      "original_sha256": "2d793f572c34fc15ba457f74128f16fa6d1c27debfb623063a6fba8d0f7befae",
+      "original_size_bytes": 3405,
+      "public_original": false
+    },
+    {
+      "id": "C21",
+      "role": "simple_runner",
+      "original_basename": "kalina_simple_runner.py",
+      "original_sha256": "d8d953dfd64abe0054e53fa68e6b5f0e58d8594cdbf559f472fbde59901e631b",
+      "original_size_bytes": 68883,
+      "public_original": false
+    },
+    {
+      "id": "C22",
+      "role": "simple_launch",
+      "original_basename": "launch_kalina_simple.py",
+      "original_sha256": "ca8956842cc3e23dde422cccec038cda24ec1dc39cf8a98ce029e53b01916ff7",
+      "original_size_bytes": 3128,
+      "public_original": false
+    },
+    {
+      "id": "C23",
+      "role": "unlimited_notes",
+      "original_basename": "UNLIMITED-HARNESS-NOTES.md",
+      "original_sha256": "8514a2435ab2c4947b7cc384c9a49a4840e818b610c88a0f7be7cf5411ded1cd",
+      "original_size_bytes": 3842,
+      "public_original": false
+    },
+    {
+      "id": "C24",
+      "role": "unlimited_migration",
+      "original_basename": "UNLIMITED-HARNESS-MIGRATION.json",
+      "original_sha256": "cc9eab3760f79ea3542da380a3b0f36572d8ccccc5f461b47f2669ccbdbe2bd6",
+      "original_size_bytes": 9757,
+      "public_original": false
+    },
+    {
+      "id": "C25",
+      "role": "archived_policy",
+      "original_basename": "KALINA-VISUAL-OBSERVER-RECOVERY-PROPOSAL.md",
+      "original_sha256": "205a9ecef17d18e33f01185c11bfe78fe5091f7f266ebef7622f6a7dcfce083d",
+      "original_size_bytes": 6424,
+      "public_original": false
+    },
+    {
+      "id": "C26",
+      "role": "probe_result",
+      "original_basename": "ROOT-PROBE-RESULT-20261216-BG.md",
+      "original_sha256": "7c8d2e2cb70634a3f8a376ea1b5b057f860f2b89c868755bc06885bfe694dbfd",
+      "original_size_bytes": 12594,
+      "public_original": false
+    },
+    {
+      "id": "C27",
+      "role": "monitor_source",
+      "original_basename": "monitor.py",
+      "original_sha256": "a739de3d98ad96733c2ef4fc82cb12c252f6e435661be97ecccaf431f951511c",
+      "original_size_bytes": 20823,
+      "public_original": false
+    },
+    {
+      "id": "R01",
+      "role": "observer_interrupted",
+      "original_basename": "STATUS.json",
+      "original_sha256": "9ecfe7a3cff9fbca97973423657d59cf033e6d98434cbc1f55bbfa2857d2a3b2",
+      "original_size_bytes": 2587,
+      "public_original": false
+    },
+    {
+      "id": "R02",
+      "role": "observer_interrupted",
+      "original_basename": "bindings.json",
+      "original_sha256": "4fc7db17b80827ff433421cd18d7c088f2f5c2b37e8434562c87d75000eb838d",
+      "original_size_bytes": 2869,
+      "public_original": false
+    },
+    {
+      "id": "R03",
+      "role": "observer_interrupted",
+      "original_basename": "events.jsonl",
+      "original_sha256": "03cf970fa37e4e02dea96dca4eb5cb16b940840e6c02b11e7f0f9f963f8edf88",
+      "original_size_bytes": 450,
+      "public_original": false
+    },
+    {
+      "id": "R04",
+      "role": "observer_interrupted",
+      "original_basename": "channel.jsonl",
+      "original_sha256": "405098288da390a1f623e94e48b45cfefd41528407ecc1237626fe07b2481274",
+      "original_size_bytes": 10552,
+      "public_original": false
+    },
+    {
+      "id": "R05",
+      "role": "observer_interrupted",
+      "original_basename": "lifecycle.json",
+      "original_sha256": "550f583cb663a8a6b84a11bba055e10fd94b33e5f0b88832e64be672ad4c97f4",
+      "original_size_bytes": 61452,
+      "public_original": false
+    },
+    {
+      "id": "R06",
+      "role": "observer_interrupted",
+      "original_basename": "plan.json",
+      "original_sha256": "1426e9f51a83cb908454119b885eb11e78ccaab6e2518b928463b3a41f70cf95",
+      "original_size_bytes": 147739,
+      "public_original": false
+    },
+    {
+      "id": "R07",
+      "role": "simplified_completed",
+      "original_basename": "STATUS.json",
+      "original_sha256": "62995811a2009cc186ff70e0cf66be39fed94c161b906b191286a60a10892edb",
+      "original_size_bytes": 2687,
+      "public_original": false
+    },
+    {
+      "id": "R08",
+      "role": "simplified_completed",
+      "original_basename": "bindings.json",
+      "original_sha256": "6c9efa5c0c19f197292d3b6ce4a4fcfea4e57bd216ccb82352c1cb12ad5d5f4a",
+      "original_size_bytes": 4115,
+      "public_original": false
+    },
+    {
+      "id": "R09",
+      "role": "simplified_completed",
+      "original_basename": "events.jsonl",
+      "original_sha256": "f442b360541f83f876720499e8e9abf9bab6a1cbeebcfb9cb8c27f5a2665f8b2",
+      "original_size_bytes": 455,
+      "public_original": false
+    },
+    {
+      "id": "R10",
+      "role": "simplified_completed",
+      "original_basename": "channel.jsonl",
+      "original_sha256": "7aef13d934786a5f8fbf927925200bdae24c71adaecf3157e40d4b1f60d31335",
+      "original_size_bytes": 40540,
+      "public_original": false
+    },
+    {
+      "id": "R11",
+      "role": "simplified_completed",
+      "original_basename": "lifecycle.json",
+      "original_sha256": "68d5046173e978de9f94763e55ce362dcb497b2e0b5de20126c2f166cf2d67c6",
+      "original_size_bytes": 65803,
+      "public_original": false
+    },
+    {
+      "id": "R12",
+      "role": "simplified_completed",
+      "original_basename": "plan.json",
+      "original_sha256": "95f47862b28fb279df600971d32d6c3928e06f2e53288143baaf84d192cd7bea",
+      "original_size_bytes": 147739,
+      "public_original": false
+    },
+    {
+      "id": "R13",
+      "role": "policy_or_offline_validation",
+      "original_basename": "CURRENT-TEST-RULES.md",
+      "original_sha256": "55336d35aae440675d94d6aefb214a9f196a5b262b0561a66dbdb905486a2f93",
+      "original_size_bytes": 2608,
+      "public_original": false
+    },
+    {
+      "id": "R14",
+      "role": "policy_or_offline_validation",
+      "original_basename": "KALINA-SIMPLE-README.md",
+      "original_sha256": "2d793f572c34fc15ba457f74128f16fa6d1c27debfb623063a6fba8d0f7befae",
+      "original_size_bytes": 3405,
+      "public_original": false
+    },
+    {
+      "id": "R15",
+      "role": "policy_or_offline_validation",
+      "original_basename": "UNLIMITED-HARNESS-NOTES.md",
+      "original_sha256": "8514a2435ab2c4947b7cc384c9a49a4840e818b610c88a0f7be7cf5411ded1cd",
+      "original_size_bytes": 3842,
+      "public_original": false
+    },
+    {
+      "id": "R16",
+      "role": "policy_or_offline_validation",
+      "original_basename": "UNLIMITED-HARNESS-MIGRATION.json",
+      "original_sha256": "cc9eab3760f79ea3542da380a3b0f36572d8ccccc5f461b47f2669ccbdbe2bd6",
+      "original_size_bytes": 9757,
+      "public_original": false
+    },
+    {
+      "id": "R17",
+      "role": "policy_or_offline_validation",
+      "original_basename": "kalina_simple_runner.py",
+      "original_sha256": "d8d953dfd64abe0054e53fa68e6b5f0e58d8594cdbf559f472fbde59901e631b",
+      "original_size_bytes": 68883,
+      "public_original": false
+    },
+    {
+      "id": "R18",
+      "role": "policy_or_offline_validation",
+      "original_basename": "kalina_full_runner.py",
+      "original_sha256": "10cd1ead0312f5cc2d6283198459d9b78a253a15178ffb44ca61ffa147cae8c0",
+      "original_size_bytes": 74924,
+      "public_original": false
+    },
+    {
+      "id": "R19",
+      "role": "simplified_completed",
+      "original_basename": "channel-1214.py",
+      "original_sha256": "eeddb682c7b080b2d6a40c2f55b6ddc27842b97ddb5763d8a39f7421210b28a2",
+      "original_size_bytes": 10677,
+      "public_original": false
+    },
+    {
+      "id": "R20",
+      "role": "policy_or_offline_validation",
+      "original_basename": "TEST-RECEIPT.json",
+      "original_sha256": "de84c7da4dcd81454a868c5de7228088da6b9551fc5869658882a0ac621bd281",
+      "original_size_bytes": 996,
+      "public_original": false
+    },
+    {
+      "id": "R21",
+      "role": "observer_interrupted",
+      "original_basename": "observer-accepted.jsonl",
+      "original_sha256": "13837aad5b3c7f9b004b1531ce0e8b1322c06ac2ff029bb87f0ee6348810e40d",
+      "original_size_bytes": 4707,
+      "public_original": false
+    },
+    {
+      "id": "R22",
+      "role": "policy_or_offline_validation",
+      "original_basename": "ROOT-PROBE-RESULT-20261216-BG.md",
+      "original_sha256": "7c8d2e2cb70634a3f8a376ea1b5b057f860f2b89c868755bc06885bfe694dbfd",
+      "original_size_bytes": 12594,
+      "public_original": false
+    },
+    {
+      "id": "R23",
+      "role": "policy_or_offline_validation",
+      "original_basename": "README.md",
+      "original_sha256": "b941f0551278b6ed6fa1ca8c1ccf72eb492d2b96c3f87912c6bbd8e000b5338e",
+      "original_size_bytes": 19900,
+      "public_original": false
+    },
+    {
+      "id": "R24",
+      "role": "simplified_completed",
+      "original_basename": "result.json",
+      "original_sha256": "79fe3143c6d89bc54cc03e09be06bc4244208ef1eca1af41bd98146dda5074ba",
+      "original_size_bytes": 2526,
+      "public_original": false
+    },
+    {
+      "id": "R25",
+      "role": "simplified_completed",
+      "original_basename": "draft-v3.md",
+      "original_sha256": "ca61c82deb6acd94a935fb71f8d9e686d2645f30599b43b37dcc12911f6824e6",
+      "original_size_bytes": 64902,
+      "public_original": false
+    }
+  ]
+}
